@@ -1,5 +1,19 @@
 # The Last Plugin — Release notes
 
+## 1.2.0 (2026-11-30)
+- The free trial is now 21 days (was 14).
+- "Buy a license…" opens the new store page.
+- Send feedback or report a problem: Admin › Send Feedback on the ribbon, the chat's ⋯ menu, the command palette, or "Report problem…" on an error in the chat. It opens an e-mail to support in your own mail program, with the plugin and Flare versions and recent errors filled in. You can edit it before sending. "Send feedback on this conversation…" in the ⋯ menu (and "Report problem…" on errors) can attach the conversation as a zip: the messages, the AI run logs and the plugin log, with API keys removed. Classic Outlook and other mail programs that support it open with the zip attached; otherwise the zip is shown in Explorer so you can attach it yourself.
+- Long conversations cost fewer tokens: `/compact` (optionally `/compact <what to keep>`) summarizes the conversation and the AI continues from the summary; the earlier messages stay visible in the chat. This also happens automatically before a request once the context reaches 150,000 tokens (Settings › Limits › Auto-compact at; 0 = off). The status line now shows the context size. Works with every AI provider: it uses the conversation's own provider, falls back to the main model if the cheaper one isn't available, and estimates the context size for servers that don't report token usage.
+- The AI can now read and change import files (Markdown .flimpmd, Word .flimp, HTML, Excel, FrameMaker, DITA, Flare project imports), and also export files, batch targets, skins and the Project/Advanced files (browse sequences, search filters, relationship tables…): every Flare .fl* file is now handled as XML. Earlier it treated many of them as binary files. Changes go through the review as usual. Running the import is still done in Flare.
+- Related topics: ask the AI to suggest related topics for a topic, a new topic, or the whole project in batches. Each suggestion comes with its reasons (similar text, same place in the TOC, shared index terms, concepts, meta tags, snippets or links). You review and pick the best few, and they are added to the Related Topics control. Optional: turn on "Embeddings (related topics)" in Settings › AI providers to use OpenAI embeddings for better matches when topics use different words. This sends topic text to OpenAI; the vectors are cached on your PC.
+- The chat warns when the open project is not under source control: neither bound in Flare (Git, Team Foundation Server, Perforce, MadCap Central, …) nor inside a Git/SVN/… folder. The AI is told too, and suggests committing or copying the project before large bulk changes.
+- Backups: a file open in Flare with unsaved edits is now backed up with those edits, and two changes applied in the same second no longer overwrite each other's backup. The TheLastPlugin-Backups folder is now kept out of Git.
+- Backups older than 30 days are deleted (the newest 10 are always kept); change it in Settings › Editing & safety (0 = keep forever).
+- Undo and redo now back up the files they overwrite, so "undo anyway" no longer loses edits made after the AI change.
+- Get an older version back: "Open backups folder" in the chat's ⋯ menu and the command palette, or ask the AI ("restore yesterday's version of Intro.htm"); the restore goes through the review.
+- The undo history moved out of the project (it held full file texts and could end up in source control or be shared with teammates). It now lives in Documents\TheLastPlugin\undo; the old TheLastPlugin\undo.json is moved there automatically.
+
 ## 1.1.3 (2026-11-24)
 - New license agreement for business use: per-seat licensing (one named user, one active computer), subscription renewal and cancellation via Gumroad, clearer AI-provider responsibilities, privacy section listing exactly what the plugin sends, and Swedish courts for disputes.
 
